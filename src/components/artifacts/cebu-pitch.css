@@ -1,0 +1,417 @@
+
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+.artifact-cebu-pitch {
+  /* Palette — lifted from the live Smart Print website */
+  --bg: #FFFDF5;            /* kpaper cream */
+  --primary: #000000;       /* black ink */
+  --accent: #A3E635;        /* klime */
+  --kblue: #60A5FA;
+  --kcoral: #FB7185;
+  --ink: #000000;
+  --ink-70: rgba(0, 0, 0, 0.70);
+  --ink-55: rgba(0, 0, 0, 0.55);
+  --card: #FFFFFF;
+
+  /* Typography tokens (families + scale only — no pre-baked classes) */
+  --font-heading: 'Space Grotesk', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-num: 'Space Grotesk', 'Inter', sans-serif;
+  --fs-display: 58px;
+  --fs-h1: 38px;
+  --fs-h2: 26px;
+  --fs-h3: 19px;
+  --fs-body: 15.5px;
+  --fs-small: 13px;
+  --fs-micro: 10.5px;
+}
+
+/* ---- Slide canvas ---- */
+.artifact-cebu-pitch .slide {
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  position: relative;
+  background: var(--bg);
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+
+/* ---- Neo-brutalist primitives (same recipe as the website) ---- */
+.artifact-cebu-pitch .nb-card {
+  background: var(--card);
+  border: 3px solid #000;
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 #000;
+}
+.artifact-cebu-pitch .nb-flat { /* card variant without offset shadow */
+  background: var(--card);
+  border: 3px solid #000;
+  border-radius: 14px;
+}
+.artifact-cebu-pitch .nb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent);
+  border: 2.5px solid #000;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 #000;
+}
+.artifact-cebu-pitch .nb-badge-blue { background: var(--kblue); }
+.artifact-cebu-pitch .nb-badge-coral { background: var(--kcoral); }
+.artifact-cebu-pitch .nb-badge-white { background: #fff; }
+.artifact-cebu-pitch .nb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 2.5px solid #000;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-weight: 600;
+  font-size: var(--fs-small);
+  box-shadow: 3px 3px 0 #000;
+}
+.artifact-cebu-pitch .hl { /* green highlight behind key text, like the website h1 */
+  background: var(--accent);
+  border: 3px solid #000;
+  border-radius: 12px;
+  padding: 2px 16px 6px;
+  box-shadow: 5px 5px 0 #000;
+  display: inline-block;
+}
+
+/* ---- Screenshot frame ---- */
+.artifact-cebu-pitch .shot {
+  border: 3px solid #000;
+  border-radius: 12px;
+  box-shadow: 7px 7px 0 #000;
+  overflow: hidden;
+  background: #fff;
+  position: relative;
+}
+.artifact-cebu-pitch .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+/* Crisp, upright version of the website card on the title slide. */
+.artifact-cebu-pitch .pitch-hero-shot {
+  width: 378px;
+  height: 421px;
+  padding: 8px 10px 11px;
+  box-sizing: border-box;
+}
+.artifact-cebu-pitch .pitch-kiosk-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 19px 18px;
+  background: var(--kblue);
+  border: 3px solid #000;
+  border-radius: 15px;
+  box-shadow: 5px 5px 0 #000;
+  box-sizing: border-box;
+}
+.artifact-cebu-pitch .pitch-hero-shot .pitch-kiosk-logo {
+  display: block;
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 24px;
+  border: 3px solid #000;
+  border-radius: 50%;
+  box-shadow: 4px 4px 0 #000;
+  object-fit: cover;
+  flex: none;
+}
+.artifact-cebu-pitch .pitch-kiosk-options { display: grid; gap: 10px; }
+.artifact-cebu-pitch .pitch-kiosk-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 39px;
+  padding: 0 12px;
+  border: 2.5px solid #000;
+  border-radius: 10px;
+  background: #fff;
+  color: #000;
+  font: 700 12px Arial, sans-serif;
+  white-space: nowrap;
+}
+.artifact-cebu-pitch .pitch-kiosk-option svg { width: 17px; height: 17px; flex: none; stroke-width: 2.5; }
+.artifact-cebu-pitch .pitch-kiosk-badges {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 18px;
+}
+.artifact-cebu-pitch .pitch-kiosk-badges span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 23px;
+  border: 2px solid #000;
+  border-radius: 7px;
+  background: #fff;
+  color: #000;
+  font: 700 9.5px Arial, sans-serif;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.artifact-cebu-pitch .pitch-kiosk-badges span:first-child { background: var(--accent); }
+
+
+.artifact-cebu-pitch .demo-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--kcoral);
+  border: 2.5px solid #000;
+  border-radius: 8px;
+  padding: 3px 10px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  box-shadow: 3px 3px 0 #000;
+}
+
+/* ---- Tables (docx tables reborn in website skin) ---- */
+.artifact-cebu-pitch .nb-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.artifact-cebu-pitch .nb-table th {
+  background: #000;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  letter-spacing: 0.02em;
+  text-align: left;
+  padding: 10px 14px;
+  border: 2.5px solid #000;
+}
+.artifact-cebu-pitch .nb-table td {
+  background: var(--card);
+  border: 2.5px solid #000;
+  padding: 9px 14px;
+  font-size: var(--fs-small);
+  line-height: 1.35;
+  vertical-align: top;
+}
+.artifact-cebu-pitch .nb-table tr.row-alt td { background: #F4F1E6; }
+
+/* ---- Footnote strip (small citation style chosen by user) ---- */
+.artifact-cebu-pitch .footnote {
+  position: absolute;
+  left: 64px;
+  right: 64px;
+  bottom: 16px;
+  font-size: var(--fs-micro);
+  color: var(--ink-55);
+  line-height: 1.35;
+}
+
+/* ---- Shared page furniture ---- */
+/* Big ghost page number pinned top-right — MUST stay fully inside the canvas
+   (a shape that crosses the slide edge gets clipped by the pptx export). */
+.artifact-cebu-pitch .ghost-num {
+  position: absolute;
+  top: 14px;
+  right: 44px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 150px;
+  line-height: 1;
+  color: rgba(0, 0, 0, 0.06);
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+/* Unified section-number chip used in every content-slide header */
+.artifact-cebu-pitch .chipnum {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  background: #000;
+  color: #fff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  box-shadow: 4px 4px 0 var(--accent);
+}
+
+/* ---- Layout utilities (replace Tailwind CDN — deterministic in every renderer) ---- */
+.artifact-cebu-pitch .flex { display: flex; }
+.artifact-cebu-pitch .flex-col { flex-direction: column; }
+.artifact-cebu-pitch .flex-1 { flex: 1 1 0%; }
+.artifact-cebu-pitch .items-center { align-items: center; }
+.artifact-cebu-pitch .items-start { align-items: flex-start; }
+.artifact-cebu-pitch .items-stretch { align-items: stretch; }
+.artifact-cebu-pitch .justify-between { justify-content: space-between; }
+.artifact-cebu-pitch .justify-center { justify-content: center; }
+.artifact-cebu-pitch .text-center { text-align: center; }
+.artifact-cebu-pitch .relative { position: relative; }
+.artifact-cebu-pitch .z-10 { z-index: 10; }
+.artifact-cebu-pitch .grid { display: grid; }
+.artifact-cebu-pitch .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.artifact-cebu-pitch .gap-1 { gap: 4px; }
+.artifact-cebu-pitch .gap-2 { gap: 8px; }
+.artifact-cebu-pitch .gap-3 { gap: 12px; }
+.artifact-cebu-pitch .gap-4 { gap: 16px; }
+.artifact-cebu-pitch .gap-5 { gap: 20px; }
+.artifact-cebu-pitch .overflow-hidden { overflow: hidden; }
+
+/* ---- Misc ---- */
+.artifact-cebu-pitch .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.artifact-cebu-pitch .hidden { display: none; }
+
+
+/* ---- Single-file viewer chrome (does not alter slide design) ---- */
+.artifact-cebu-pitch, .artifact-cebu-pitch { margin:0; padding:0; background:#EFEDE5; }
+.artifact-cebu-pitch #deck { padding: 28px 0 42px; }
+.artifact-cebu-pitch .frame { position: relative; width: 1280px; height: 720px; margin: 0 auto 26px;
+  outline: 1px solid rgba(0,0,0,0.10); box-shadow: 0 10px 28px rgba(0,0,0,0.16); }
+.artifact-cebu-pitch .frame .slide { position: absolute; top: 0; left: 0; }
+@media print {
+  .artifact-cebu-pitch, .artifact-cebu-pitch { background:#fff; }
+  .artifact-cebu-pitch #deck { padding:0; }
+  .artifact-cebu-pitch .frame { width:1280px !important; height:720px !important; margin:0 auto;
+    box-shadow:none; outline:none; page-break-after: always; break-after: page; }
+  .artifact-cebu-pitch .frame .slide { transform:none !important; }
+}
+
+/* ===== slide 01 scoped styles ===== */
+.artifact-cebu-pitch #ds1, .artifact-cebu-pitch #ds1 {padding:0;background:var(--bg);}
+.artifact-cebu-pitch #ds1 .wordmark {font-family:var(--font-heading);font-weight:700;font-size:30px;letter-spacing:-0.01em;color:var(--ink);}
+.artifact-cebu-pitch #ds1 .printbox {background:var(--accent);border:2.5px solid #000;border-radius:8px;padding:1px 10px 3px;box-shadow:3px 3px 0 #000;display:inline-block;}
+.artifact-cebu-pitch #ds1 .hero-title {font-family:var(--font-heading);font-weight:700;font-size:var(--fs-display);line-height:1.07;letter-spacing:-0.015em;color:var(--ink);}
+
+/* ===== slide 02 scoped styles ===== */
+.artifact-cebu-pitch #ds2, .artifact-cebu-pitch #ds2 {padding:0;background:var(--bg);}
+.artifact-cebu-pitch #ds2 .headline {font-family:var(--font-heading);font-weight:700;font-size:var(--fs-h1);letter-spacing:-0.01em;line-height:1.15;color:var(--ink);}
+.artifact-cebu-pitch #ds2 .iconbox {width:46px;height:46px;border:2.5px solid #000;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;}
+.artifact-cebu-pitch #ds2 .iconbox .material-icons {font-size:24px;color:#000;}
+.artifact-cebu-pitch #ds2 .card-title {font-family:var(--font-heading);font-weight:700;font-size:15.5px;line-height:1.3;color:var(--ink);}
+.artifact-cebu-pitch #ds2 .card-body {font-size:13px;line-height:1.5;color:var(--ink-70);margin-top:4px;}
+.artifact-cebu-pitch #ds2 .src-tag {font-family:var(--font-heading);font-weight:700;font-size:10.5px;letter-spacing:.06em;border:2px solid #000;border-radius:6px;padding:2px 9px;background:#fff;display:inline-block;}
+.artifact-cebu-pitch #ds2 .mchip {display:block;background:#fff;border:2px solid #000;border-radius:8px;padding:5px 11px;font-size:12px;font-weight:600;color:var(--ink);text-align:left;}
+
+/* ===== slide 03 scoped styles ===== */
+.artifact-cebu-pitch #ds3, .artifact-cebu-pitch #ds3 {padding:0;background:var(--bg);}
+.artifact-cebu-pitch #ds3 .headline {font-family:var(--font-heading);font-weight:700;font-size:var(--fs-h1);letter-spacing:-0.01em;line-height:1.15;color:var(--ink);}
+.artifact-cebu-pitch #ds3 .stepcol {width:96px;flex:none;display:flex;flex-direction:column;align-items:center;}
+.artifact-cebu-pitch #ds3 .stepdot {width:44px;height:44px;border-radius:999px;background:var(--accent);border:2.5px solid #000;display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-weight:700;font-size:19px;box-shadow:3px 3px 0 #000;}
+.artifact-cebu-pitch #ds3 .steplabel {margin-top:9px;font-family:var(--font-heading);font-weight:700;font-size:12.5px;line-height:1.25;text-align:center;color:var(--ink);white-space:nowrap;}
+.artifact-cebu-pitch #ds3 .steparrow {flex:none;display:flex;align-items:center;justify-content:center;width:24px;height:44px;margin-top:0;}
+.artifact-cebu-pitch #ds3 .caprow {width:100%;padding:12px 14px;display:flex;gap:11px;align-items:center;}
+.artifact-cebu-pitch #ds3 .caprow .material-icons {font-size:18px;color:#000;flex:none;}
+.artifact-cebu-pitch #ds3 .caprow p {font-size:13px;font-weight:600;line-height:1.3;color:var(--ink);}
+.artifact-cebu-pitch #ds3 .benefit-label {font-family:var(--font-heading);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);}
+.artifact-cebu-pitch #ds3 .benefit-body {margin-top:5px;font-size:12.5px;line-height:1.5;color:var(--ink-70);}
+.artifact-cebu-pitch #ds3 .cmpbox {width:34px;height:34px;border:2.5px solid #000;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;}
+.artifact-cebu-pitch #ds3 .cmpbox .material-icons {font-size:19px;color:#000;}
+
+/* ===== slide 04 scoped styles ===== */
+.artifact-cebu-pitch #ds4, .artifact-cebu-pitch #ds4 {padding:0;background:var(--bg);}
+.artifact-cebu-pitch #ds4 .headline {font-family:var(--font-heading);font-weight:700;font-size:var(--fs-h1);letter-spacing:-0.01em;line-height:1.15;color:var(--ink);}
+.artifact-cebu-pitch #ds4 .noderow {display:flex;gap:10px;align-items:center;flex:0 0 230px;width:230px;height:44px;padding:9px 14px;background:#fff;}
+.artifact-cebu-pitch #ds4 .noderow .material-icons {font-size:19px;color:#000;flex:none;}
+.artifact-cebu-pitch #ds4 .noderow svg {flex:none;}
+.artifact-cebu-pitch #ds4 .noderow p {font-size:12.5px;font-weight:600;line-height:1.25;color:var(--ink);white-space:nowrap;}
+.artifact-cebu-pitch #ds4 .looparrow {flex:none;display:flex;align-items:center;justify-content:center;width:34px;}
+.artifact-cebu-pitch #ds4 .looparrow .material-icons {font-size:22px;color:#000;}
+.artifact-cebu-pitch #ds4 .nb-table td {padding:10px 12px;font-size:12.5px;}
+.artifact-cebu-pitch #ds4 .nb-table th {padding:9px 12px;}
+.artifact-cebu-pitch #ds4 .shotcap {margin-top:6px;font-size:12px;color:var(--ink-55);line-height:1.3;}
+
+/* ===== slide 05 scoped styles ===== */
+.artifact-cebu-pitch #ds5 {background:var(--bg); -webkit-font-smoothing:antialiased;}
+.artifact-cebu-pitch #ds5 .nb-table th {padding:9px 14px; font-size:13px;}
+.artifact-cebu-pitch #ds5 .nb-table td {padding:11px 14px; font-size:13px;}
+.artifact-cebu-pitch #ds5 .row-som td {background:rgba(163,230,53,0.35);}
+.artifact-cebu-pitch #ds5 .rev {font-weight:700; font-size:16.5px; color:var(--ink);}
+.artifact-cebu-pitch #ds5 .rev-unit {font-size:12px; color:var(--ink-70);}
+.artifact-cebu-pitch #ds5 .ctxchip {display:inline-flex;align-items:center;position:relative;height:34px;padding:0 13px 0 34px;font-size:12.5px;font-weight:600;}
+.artifact-cebu-pitch #ds5 .ctxicon {position:absolute;left:9px;top:6px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;}
+.artifact-cebu-pitch #ds5 .ctxicon .material-icons {font-size:17px;color:#000;}
+
+/* ===== slide 06 scoped styles ===== */
+.artifact-cebu-pitch #ds6 {background:var(--bg); -webkit-font-smoothing:antialiased;}
+.artifact-cebu-pitch #ds6 .nb-table th {padding:7px 14px; font-size:13px;}
+.artifact-cebu-pitch #ds6 .nb-table td {padding:7px 14px; font-size:12.5px;}
+.artifact-cebu-pitch #ds6 .row-std td {background:rgba(163,230,53,0.35);}
+.artifact-cebu-pitch #ds6 .pricechip {display:inline-flex;align-items:center;height:30px;padding:0 11px;font-size:12px;font-weight:600;}
+
+/* ===== slide 07 scoped styles ===== */
+.artifact-cebu-pitch #ds7 {background:var(--bg); -webkit-font-smoothing:antialiased;}
+.artifact-cebu-pitch #ds7 p {margin:0;}
+.artifact-cebu-pitch #ds7 .chart-card {box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between; padding:13px 16px 12px; min-height:0;}
+.artifact-cebu-pitch #ds7 .qnum {width:26px; height:26px; flex:none; background:#000; color:#fff; border-radius:7px; display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-weight:700; font-size:12.5px;}
+.artifact-cebu-pitch #ds7 .qtext {font-weight:700; font-size:13.5px; line-height:1.25;}
+.artifact-cebu-pitch #ds7 .ntag {margin-left:auto; flex:none; align-self:center; border:2px solid #000; border-radius:999px; padding:2px 9px; background:#fff; font-family:var(--font-heading); font-weight:700; font-size:10px; white-space:nowrap;}
+.artifact-cebu-pitch #ds7 .bars {margin-top:10px; display:flex; flex-direction:column; gap:7px;}
+.artifact-cebu-pitch #ds7 .bar-row {display:grid; grid-template-columns:100px 1fr; column-gap:10px; align-items:center;}
+.artifact-cebu-pitch #ds7 .bar-label {font-size:11.5px; font-weight:600; text-align:right; color:var(--ink-70); white-space:nowrap;}
+.artifact-cebu-pitch #ds7 .bar-track {height:20px; background:#F1EDE0; border-radius:5px; overflow:hidden;}
+.artifact-cebu-pitch #ds7 .bar-fill {box-sizing:border-box; height:20px; border:2.5px solid #000; border-radius:4px; display:flex; align-items:center; padding-left:9px; font-family:var(--font-num); font-weight:700; font-size:12px;}
+.artifact-cebu-pitch #ds7 .barnote {margin-top:7px; font-size:10.5px; line-height:1.3; color:var(--ink-55);}
+.artifact-cebu-pitch #ds7 .takeaway {margin-top:0; padding-top:7px; border-top:2px solid #000; font-size:11.5px; line-height:1.35; color:var(--ink-70);}
+
+/* ===== slide 08 scoped styles ===== */
+.artifact-cebu-pitch #ds8 {background: var(--bg);}
+.artifact-cebu-pitch #ds8 .cite {font-family: var(--font-num); font-size: 10.5px; font-weight: 600;
+    color: rgba(0,0,0,0.55); white-space: nowrap;}
+.artifact-cebu-pitch #ds8 .note-ic {width: 34px; height: 34px; flex: 0 0 34px;
+    border: 2.5px solid #000; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;}
+.artifact-cebu-pitch #ds8 .nb-table th {font-size: 12.5px; padding: 11px 13px;}
+.artifact-cebu-pitch #ds8 .nb-table td {font-size: 12.8px; padding: 19px 13px;}
+
+/* ===== slide 09 scoped styles ===== */
+.artifact-cebu-pitch #ds9 {background: var(--bg);}
+.artifact-cebu-pitch #ds9 .phase-title {font-family: var(--font-heading); font-weight: 700; font-size: 21px;
+    line-height: 1.2; color: var(--ink); margin-top: 12px;}
+.artifact-cebu-pitch #ds9 .phase-desc {margin-top: 10px; font-size: 13.5px; line-height: 1.6; color: var(--ink-70);}
+.artifact-cebu-pitch #ds9 .arrow-dot {width: 40px; height: 40px; background: #fff;
+    border: 2.5px solid #000; border-radius: 999px;
+    box-shadow: 3px 3px 0 #000;
+    display: flex; align-items: center; justify-content: center;}
+.artifact-cebu-pitch #ds9 .gate-check {width: 22px; height: 22px; flex: 0 0 22px;
+    background: var(--accent); border: 2px solid #000; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center;}
+
+/* ===== slide 10 scoped styles ===== */
+.artifact-cebu-pitch #ds10 {background: var(--bg);}
+.artifact-cebu-pitch #ds10 .col-label {font-family: var(--font-heading); font-weight: 700; font-size: 17px;
+    letter-spacing: 0.01em; white-space: nowrap;}
+.artifact-cebu-pitch #ds10 .col-rule {flex: 1; height: 3px; background: #000; border-radius: 2px;}
+.artifact-cebu-pitch #ds10 .avatar {width: 72px; height: 72px; border: 2.5px solid #000; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-heading); font-weight: 700; font-size: 24px;
+    box-shadow: 3px 3px 0 #000;}
+.artifact-cebu-pitch #ds10 .role-pill {display: inline-flex; align-items: center;
+    border: 2px solid #000; border-radius: 999px; padding: 3px 12px;
+    font-family: var(--font-heading); font-weight: 700; font-size: 11.5px;
+    letter-spacing: 0.08em; background: #fff;}
+.artifact-cebu-pitch #ds10 .check-sq {width: 40px; height: 40px; flex: 0 0 40px;
+    background: var(--accent); border: 2.5px solid #000; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;}
+
+/* ===== slide 11 scoped styles ===== */
+.artifact-cebu-pitch #ds11 {background: var(--bg);}
+.artifact-cebu-pitch #ds11 .srcnum {width: 44px; height: 44px; flex: none;
+    background: #000; color: #fff; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-heading); font-weight: 700; font-size: 16px;
+    box-shadow: 3px 3px 0 var(--accent);}
+.artifact-cebu-pitch #ds11 .src-title {font-family: var(--font-heading); font-weight: 700; font-size: 14px; line-height: 1.25; color: var(--ink);}
+.artifact-cebu-pitch #ds11 .src-desc {font-size: 11.5px; line-height: 1.4; color: var(--ink-70); margin-top: 3px;}
+.artifact-cebu-pitch #ds11 .src-used {font-size: 10.5px; line-height: 1.35; color: var(--ink-55); margin-top: 4px;}

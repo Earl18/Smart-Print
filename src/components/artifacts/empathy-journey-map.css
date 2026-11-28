@@ -1,0 +1,279 @@
+
+  .artifact-empathy-journey-map{
+    --cream:#FFFDF5;
+    --ink:#000000;
+    --lime:#A3E635;
+    --blue:#60A5FA;
+    --rose:#FB7185;
+    --white:#FFFFFF;
+    --muted:#4B5563;
+    --soft:#374151;
+    --border:3px solid #000;
+    --shadow:5px 5px 0 0 #000;
+    --shadow-sm:2px 2px 0 0 #000;
+  }
+  .artifact-empathy-journey-map *{box-sizing:border-box;margin:0;padding:0}
+  .artifact-empathy-journey-map, .artifact-empathy-journey-map{background:var(--cream)}
+  .artifact-empathy-journey-map{
+    font-family:'Inter',ui-sans-serif,system-ui,sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    font-size:16px;
+    line-height:1.5;
+  }
+  .artifact-empathy-journey-map .wrap{max-width:1320px;margin:0 auto;padding:0 36px}
+
+  /* ---------- icons ---------- */
+  .artifact-empathy-journey-map .ico{width:22px;height:22px;flex:0 0 auto;display:block}
+  .artifact-empathy-journey-map .ico--sm{width:14px;height:14px}
+  .artifact-empathy-journey-map .badge .ico{width:14px;height:14px}
+
+  /* ---------- top bar ---------- */
+  .artifact-empathy-journey-map header.top{background:var(--cream);border-bottom:var(--border)}
+  .artifact-empathy-journey-map .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+  .artifact-empathy-journey-map .brand{display:flex;align-items:center;gap:12px}
+  .artifact-empathy-journey-map .logo{border-radius:50%;object-fit:cover;border:2.5px solid #000;box-shadow:var(--shadow-sm);display:block}
+  .artifact-empathy-journey-map .logo--sm{width:48px;height:48px}
+  .artifact-empathy-journey-map .logo--xs{width:38px;height:38px;box-shadow:none}
+  .artifact-empathy-journey-map .wordmark{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:23px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+  .artifact-empathy-journey-map .wordmark .print{
+    background:var(--lime);border:2.5px solid #000;border-radius:9px;
+    padding:1px 9px 2px;box-shadow:var(--shadow-sm);
+  }
+  .artifact-empathy-journey-map .top-pills{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+  /* ---------- badges / pills ---------- */
+  .artifact-empathy-journey-map .badge{
+    display:inline-flex;align-items:center;gap:7px;
+    border:2.5px solid #000;border-radius:999px;
+    padding:5px 13px;font-size:11px;font-weight:800;
+    letter-spacing:.09em;text-transform:uppercase;
+    background:var(--white);box-shadow:var(--shadow-sm);white-space:nowrap;
+  }
+  .artifact-empathy-journey-map .badge--lime{background:var(--lime)}
+  .artifact-empathy-journey-map .badge--blue{background:var(--blue)}
+  .artifact-empathy-journey-map .badge--rose{background:var(--rose)}
+
+  /* ---------- hero ---------- */
+  .artifact-empathy-journey-map .hero{padding:60px 0 62px}
+  .artifact-empathy-journey-map .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .artifact-empathy-journey-map .hero .kicker{margin-bottom:22px}
+  .artifact-empathy-journey-map h1{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:55px;line-height:1.08;letter-spacing:-.03em;max-width:760px;
+  }
+  .artifact-empathy-journey-map h1 .hl{
+    display:inline-block;background:var(--lime);
+    border:var(--border);border-radius:14px;box-shadow:var(--shadow);
+    padding:2px 18px 6px;margin-top:12px;
+  }
+  .artifact-empathy-journey-map .hero .lead{max-width:640px;margin-top:26px;color:var(--soft);font-size:17.5px}
+  .artifact-empathy-journey-map .hero .lead strong{color:var(--ink)}
+
+  /* kiosk card (mirrors the website hero card) */
+  .artifact-empathy-journey-map .kiosk-card{
+    position:relative;background:var(--blue);
+    border:var(--border);border-radius:18px;box-shadow:var(--shadow);
+    padding:30px 28px 26px;max-width:420px;justify-self:end;width:100%;
+  }
+  .artifact-empathy-journey-map .kiosk-logo{display:flex;justify-content:center;margin-bottom:22px}
+  .artifact-empathy-journey-map .kiosk-logo img{width:86px;height:86px;border-radius:50%;border:3px solid #000;box-shadow:var(--shadow-sm)}
+  .artifact-empathy-journey-map .k-pills{display:grid;gap:11px}
+  .artifact-empathy-journey-map .k-pill{
+    display:flex;align-items:center;gap:11px;
+    background:var(--white);border:2.5px solid #000;border-radius:12px;
+    padding:11px 15px;font-size:14px;font-weight:600;
+  }
+  .artifact-empathy-journey-map .k-badge-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+  .artifact-empathy-journey-map .k-badge-row .badge{justify-content:center;text-align:center}
+
+  /* ---------- sections ---------- */
+  .artifact-empathy-journey-map section{border-top:var(--border);padding:62px 0 66px}
+  .artifact-empathy-journey-map .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .artifact-empathy-journey-map h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px;letter-spacing:-.02em}
+  .artifact-empathy-journey-map .sub{color:#6B7280;font-size:16px;margin-top:8px;max-width:760px}
+  .artifact-empathy-journey-map .user-center{
+    display:flex;align-items:center;gap:16px;margin-top:26px;
+    background:var(--white);border:2.5px solid #000;border-radius:14px;
+    box-shadow:var(--shadow-sm);padding:12px 18px;
+  }
+  .artifact-empathy-journey-map .user-center p{font-size:14.5px;font-weight:500;color:var(--soft)}
+  .artifact-empathy-journey-map .user-center p b{color:var(--ink)}
+
+  /* ---------- empathy map (classic joined quadrants) ---------- */
+  .artifact-empathy-journey-map .empathy-map{
+    position:relative;
+    display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
+    max-width:1080px;margin:30px auto 0;
+    border:var(--border);border-radius:18px;box-shadow:var(--shadow);
+    background:var(--cream);overflow:hidden;
+  }
+  .artifact-empathy-journey-map .quad{padding:24px 26px 22px;min-height:300px}
+  .artifact-empathy-journey-map .quad--says{background:var(--lime);border-right:var(--border);border-bottom:var(--border)}
+  .artifact-empathy-journey-map .quad--thinks{background:var(--blue);border-bottom:var(--border)}
+  .artifact-empathy-journey-map .quad--does{background:var(--white);border-right:var(--border)}
+  .artifact-empathy-journey-map .quad--feels{background:var(--rose)}
+  /* bottom quadrants push content outward so the center emblem breathes */
+  .artifact-empathy-journey-map .quad--does, .artifact-empathy-journey-map .quad--feels{padding-top:92px}
+  .artifact-empathy-journey-map .quad-head{display:flex;align-items:center;gap:13px}
+  .artifact-empathy-journey-map .icon-chip{
+    width:44px;height:44px;flex:0 0 auto;
+    border:2.5px solid #000;border-radius:12px;background:var(--white);
+    box-shadow:var(--shadow-sm);display:grid;place-items:center;
+  }
+  .artifact-empathy-journey-map .icon-chip .ico{width:23px;height:23px}
+  .artifact-empathy-journey-map .quad h3{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;
+    letter-spacing:.08em;text-transform:uppercase;
+  }
+  .artifact-empathy-journey-map .quad ul{list-style:none;margin-top:16px;display:grid;gap:12px}
+  .artifact-empathy-journey-map .quad li{
+    position:relative;padding-left:24px;
+    font-size:15px;font-weight:500;line-height:1.5;
+  }
+  .artifact-empathy-journey-map .quad li::before{
+    content:"";position:absolute;left:2px;top:7px;
+    width:9px;height:9px;background:#000;border-radius:2px;
+  }
+  .artifact-empathy-journey-map .quad--says li{font-style:italic;font-weight:600}
+
+  /* center brand emblem (replaces persona) */
+  .artifact-empathy-journey-map .emblem{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5}
+  .artifact-empathy-journey-map .emblem-ring{
+    padding:7px;background:var(--cream);border:3px solid #000;
+    border-radius:50%;box-shadow:var(--shadow);
+  }
+  .artifact-empathy-journey-map .emblem-ring img{display:block;width:124px;height:124px;border-radius:50%}
+  .artifact-empathy-journey-map .emblem .cap{
+    position:absolute;bottom:-6px;left:50%;transform:translateX(-50%) rotate(-2deg);
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:11.5px;
+    letter-spacing:.14em;text-transform:uppercase;
+    background:var(--lime);border:2.5px solid #000;border-radius:999px;
+    padding:5px 14px;box-shadow:var(--shadow-sm);white-space:nowrap;
+  }
+
+  /* ---------- journey map ---------- */
+  .artifact-empathy-journey-map .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:44px}
+  .artifact-empathy-journey-map .step{
+    position:relative;border:var(--border);border-radius:16px;background:var(--white);
+    box-shadow:var(--shadow);padding:20px 17px 18px;
+    display:flex;flex-direction:column;gap:11px;min-height:346px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .artifact-empathy-journey-map .step:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 0 #000}
+  .artifact-empathy-journey-map .step .ghost{
+    position:absolute;top:8px;right:14px;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:46px;
+    color:rgba(0,0,0,.13);line-height:1;
+  }
+  .artifact-empathy-journey-map .step .icon-chip{background:var(--lime)}
+  .artifact-empathy-journey-map .step h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18.5px;letter-spacing:-.01em;padding-right:34px}
+  .artifact-empathy-journey-map .step .desc{font-size:13px;color:var(--soft);line-height:1.5;min-height:78px}
+  .artifact-empathy-journey-map .step .tp-label{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6B7280}
+  .artifact-empathy-journey-map .step .tp-badge{margin-top:6px}
+  .artifact-empathy-journey-map .step .tp-badge .badge{font-size:10px;padding:4px 11px}
+  .artifact-empathy-journey-map .step .quote{
+    display:flex;align-items:flex-start;gap:8px;
+    border:2px solid #000;border-radius:12px;background:var(--cream);
+    padding:8px 12px;font-size:12.5px;font-style:italic;font-weight:500;line-height:1.45;
+    min-height:55px;
+  }
+  .artifact-empathy-journey-map .step .quote .ico{width:14px;height:14px;margin-top:2px}
+  .artifact-empathy-journey-map .step .meta{margin-top:auto;font-size:12px;color:var(--soft);line-height:1.5;min-height:54px}
+  .artifact-empathy-journey-map .step .meta b{color:var(--ink)}
+
+  /* flow arrows between steps */
+  .artifact-empathy-journey-map .step:not(:last-child)::after{
+    content:"";
+    position:absolute;top:50%;right:-27px;transform:translateY(-50%);
+    width:30px;height:30px;border-radius:50%;
+    background:var(--ink) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 5l7 7-7 7' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/15px 15px no-repeat;
+    border:3px solid var(--cream);
+    z-index:6;
+  }
+
+  /* emotion curve */
+  .artifact-empathy-journey-map .curve{margin-top:48px}
+  .artifact-empathy-journey-map .curve-title{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6B7280;margin-bottom:4px}
+
+  /* ---------- stats band ---------- */
+  .artifact-empathy-journey-map .stats{background:var(--ink);color:var(--white);border-top:var(--border)}
+  .artifact-empathy-journey-map .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding-top:44px;padding-bottom:44px}
+  .artifact-empathy-journey-map .stat .num{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;
+    color:var(--lime);letter-spacing:-.02em;line-height:1.1;
+  }
+  .artifact-empathy-journey-map .stat .lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:8px;color:#D1D5DB}
+
+  /* ---------- touchpoints ---------- */
+  .artifact-empathy-journey-map .tp-badges{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:28px}
+  .artifact-empathy-journey-map .tp-badges .badge{font-size:10px;padding:4px 11px;letter-spacing:.07em}
+  .artifact-empathy-journey-map .compare{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
+  .artifact-empathy-journey-map .compare .card{
+    border:var(--border);border-radius:16px;box-shadow:var(--shadow);
+    padding:26px;min-height:212px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .artifact-empathy-journey-map .compare .card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 0 #000}
+  .artifact-empathy-journey-map .card--rose{background:var(--rose)}
+  .artifact-empathy-journey-map .card--lime{background:var(--lime)}
+  .artifact-empathy-journey-map .card h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:.03em;display:flex;align-items:center;gap:13px}
+  .artifact-empathy-journey-map .card ul{list-style:none;margin-top:16px;display:grid;gap:10px}
+  .artifact-empathy-journey-map .card li{
+    background:rgba(255,255,255,.82);border:2px solid #000;border-radius:10px;
+    padding:9px 14px;font-size:14.5px;font-weight:500;
+  }
+  .artifact-empathy-journey-map .chain{
+    margin-top:16px;background:var(--white);border:2.5px solid #000;border-radius:12px;
+    box-shadow:var(--shadow-sm);padding:12px 16px;
+    font-size:14.5px;font-weight:600;line-height:1.7;
+  }
+  .artifact-empathy-journey-map .chain .arr{font-family:'Space Grotesk',sans-serif;font-weight:700;padding:0 2px}
+
+  /* ---------- footer ---------- */
+  .artifact-empathy-journey-map footer{background:var(--ink);color:var(--white);border-top:var(--border)}
+  .artifact-empathy-journey-map .foot{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;flex-wrap:wrap}
+  .artifact-empathy-journey-map .foot .brandline{display:flex;align-items:center;gap:11px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+  .artifact-empathy-journey-map .foot .brandline .print{background:var(--lime);color:#000;border-radius:7px;padding:0 7px;border:2px solid #000}
+  .artifact-empathy-journey-map .foot .mid{font-size:13px;color:#9CA3AF}
+  .artifact-empathy-journey-map .foot .right{font-size:12px;color:var(--lime);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+  /* ---------- responsive reading layout ---------- */
+  @media (max-width:1060px){
+    .artifact-empathy-journey-map .hero-grid{grid-template-columns:1fr;gap:40px}
+    .artifact-empathy-journey-map .kiosk-card{justify-self:start}
+    .artifact-empathy-journey-map h1{font-size:44px}
+    .artifact-empathy-journey-map .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .artifact-empathy-journey-map .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .artifact-empathy-journey-map .wrap{padding:0 20px}
+    .artifact-empathy-journey-map .hero{padding:38px 0 46px}
+    .artifact-empathy-journey-map section{padding:44px 0 48px}
+    .artifact-empathy-journey-map h1{font-size:36px}
+    .artifact-empathy-journey-map h1 .hl{max-width:100%;padding:2px 10px 6px}
+    .artifact-empathy-journey-map h2{font-size:27px}
+    .artifact-empathy-journey-map .k-badge-row{grid-template-columns:1fr}
+    .artifact-empathy-journey-map .badge{white-space:normal}
+    .artifact-empathy-journey-map .user-center{align-items:flex-start}
+    .artifact-empathy-journey-map .empathy-map{grid-template-columns:1fr;grid-template-rows:auto;overflow:visible}
+    .artifact-empathy-journey-map .quad{min-height:0;padding:22px;border-right:0;border-bottom:var(--border)}
+    .artifact-empathy-journey-map .quad--feels{border-bottom:0}
+    .artifact-empathy-journey-map .emblem{position:static;transform:none;justify-self:center;margin:24px 0 36px}
+    .artifact-empathy-journey-map .emblem-ring img{width:84px;height:84px}
+    .artifact-empathy-journey-map .steps{grid-template-columns:1fr;gap:18px;margin-top:28px}
+    .artifact-empathy-journey-map .step{min-height:0}
+    .artifact-empathy-journey-map .step .desc,.artifact-empathy-journey-map .step .meta{min-height:0}
+    .artifact-empathy-journey-map .step:not(:last-child)::after{top:auto;right:calc(50% - 15px);bottom:-27px;transform:rotate(90deg)}
+    .artifact-empathy-journey-map .curve svg{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+    .artifact-empathy-journey-map .curve::after{content:'Rushed → Frustrated → Uncertain → Reassured → Relieved';display:block;margin-top:12px;padding:16px;border-left:5px solid var(--lime);background:var(--white);font-size:15px;font-weight:700;line-height:1.7}
+    .artifact-empathy-journey-map .stats .wrap{grid-template-columns:1fr;gap:22px}
+    .artifact-empathy-journey-map .compare{grid-template-columns:1fr;gap:18px}
+    .artifact-empathy-journey-map .foot{flex-direction:column;align-items:flex-start}
+  }
+
+  /* ---------- print ---------- */
+  @media print{
+    .artifact-empathy-journey-map section, .artifact-empathy-journey-map .hero, .artifact-empathy-journey-map .stats{break-inside:avoid;page-break-inside:avoid}
+    .artifact-empathy-journey-map .quad, .artifact-empathy-journey-map .step, .artifact-empathy-journey-map .card, .artifact-empathy-journey-map .emblem{break-inside:avoid;page-break-inside:avoid}
+  }

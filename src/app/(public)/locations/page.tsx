@@ -53,7 +53,7 @@ export default function LocationsPage() {
             Find a kiosk near you.
           </h1>
           <p className="mt-5 max-w-2xl text-base font-medium text-black/70 sm:text-lg">
-            Kiosks sit in transit stations, parks and city centers across Metro Manila, Cebu, Davao and
+            Kiosks sit in transit stations, parks and city centers across Metro Cebu, Manila, Davao and
             Iloilo — with live status for each one.
           </p>
 

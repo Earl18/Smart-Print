@@ -1,0 +1,339 @@
+
+  .artifact-comparative-matrix{
+    --cream:#FFFDF5;
+    --ink:#000000;
+    --lime:#A3E635;
+    --blue:#60A5FA;
+    --rose:#FB7185;
+    --white:#FFFFFF;
+    --soft:#374151;
+    --leaf-pale:#DFF5C2;
+    --border:3px solid #000;
+    --shadow:5px 5px 0 0 #000;
+    --shadow-sm:2px 2px 0 0 #000;
+  }
+  .artifact-comparative-matrix *{box-sizing:border-box;margin:0;padding:0}
+  .artifact-comparative-matrix, .artifact-comparative-matrix{background:var(--cream)}
+  .artifact-comparative-matrix{
+    font-family:'Inter',ui-sans-serif,system-ui,sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    font-size:16px;
+    line-height:1.5;
+  }
+  .artifact-comparative-matrix .wrap{max-width:1320px;margin:0 auto;padding:0 36px}
+
+  /* ---------- icons ---------- */
+  .artifact-comparative-matrix .ico{width:22px;height:22px;flex:0 0 auto;display:block}
+  .artifact-comparative-matrix .badge .ico{width:14px;height:14px}
+
+  /* ---------- top bar ---------- */
+  .artifact-comparative-matrix header.top{background:var(--cream);border-bottom:var(--border)}
+  .artifact-comparative-matrix .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px}
+  .artifact-comparative-matrix .brand{display:flex;align-items:center;gap:12px}
+  .artifact-comparative-matrix .logo{border-radius:50%;object-fit:cover;border:2.5px solid #000;box-shadow:var(--shadow-sm);display:block}
+  .artifact-comparative-matrix .logo--sm{width:48px;height:48px}
+  .artifact-comparative-matrix .wordmark{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:23px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+  .artifact-comparative-matrix .wordmark .print{
+    background:var(--lime);border:2.5px solid #000;border-radius:9px;
+    padding:1px 9px 2px;box-shadow:var(--shadow-sm);
+  }
+  .artifact-comparative-matrix .top-pills{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+  /* ---------- badges / pills ---------- */
+  .artifact-comparative-matrix .badge{
+    display:inline-flex;align-items:center;gap:7px;
+    border:2.5px solid #000;border-radius:999px;
+    padding:5px 13px;font-size:11px;font-weight:800;
+    letter-spacing:.09em;text-transform:uppercase;
+    background:var(--white);box-shadow:var(--shadow-sm);white-space:nowrap;
+  }
+  .artifact-comparative-matrix .badge--lime{background:var(--lime)}
+  .artifact-comparative-matrix .badge--blue{background:var(--blue)}
+  .artifact-comparative-matrix .badge--rose{background:var(--rose)}
+
+  /* ---------- hero ---------- */
+  .artifact-comparative-matrix .hero{padding:60px 0 62px}
+  .artifact-comparative-matrix .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .artifact-comparative-matrix .hero .kicker{margin-bottom:22px;display:flex;gap:10px;flex-wrap:wrap}
+  .artifact-comparative-matrix h1{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:54px;line-height:1.08;letter-spacing:-.03em;max-width:760px;
+  }
+  .artifact-comparative-matrix h1 .hl{
+    display:inline-block;background:var(--lime);
+    border:var(--border);border-radius:14px;box-shadow:var(--shadow);
+    padding:2px 18px 6px;margin-top:12px;
+  }
+  .artifact-comparative-matrix .hero .lead{max-width:680px;margin-top:26px;color:var(--soft);font-size:17.5px}
+  .artifact-comparative-matrix .hero .lead strong{color:var(--ink)}
+
+  /* kiosk card (mirrors the website hero card) */
+  .artifact-comparative-matrix .kiosk-card{
+    position:relative;background:var(--blue);
+    border:var(--border);border-radius:18px;box-shadow:var(--shadow);
+    padding:30px 28px 26px;max-width:420px;justify-self:end;width:100%;
+  }
+  .artifact-comparative-matrix .kiosk-logo{display:flex;justify-content:center;margin-bottom:22px}
+  .artifact-comparative-matrix .kiosk-logo img{width:86px;height:86px;border-radius:50%;border:3px solid #000;box-shadow:var(--shadow-sm)}
+  .artifact-comparative-matrix .k-pills{display:grid;gap:11px}
+  .artifact-comparative-matrix .k-pill{
+    display:flex;align-items:center;gap:11px;
+    background:var(--white);border:2.5px solid #000;border-radius:12px;
+    padding:11px 15px;font-size:14px;font-weight:600;
+  }
+  .artifact-comparative-matrix .k-badge-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+  /* ---------- sections ---------- */
+  .artifact-comparative-matrix section{border-top:var(--border);padding:62px 0 66px}
+  .artifact-comparative-matrix h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px;letter-spacing:-.02em}
+  .artifact-comparative-matrix .sub{color:#6B7280;font-size:16px;margin-top:8px;max-width:880px}
+
+  /* ============================================================
+     COMPETITIVE MATRIX
+     key chips -> grid: feature column + 5 product columns
+     -> coverage row -> scope note -> sources
+     ============================================================ */
+
+  /* ---------- key ---------- */
+  .artifact-comparative-matrix .keyrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:26px}
+  .artifact-comparative-matrix .keylab{
+    background:var(--ink);color:var(--white);
+    border:2.5px solid var(--ink);border-radius:999px;
+    padding:7px 16px;font-size:11px;font-weight:800;
+    letter-spacing:.11em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .artifact-comparative-matrix .keylab .ico{filter:invert(1)}
+  .artifact-comparative-matrix .keychip{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--white);border:2.5px solid #000;border-radius:999px;
+    box-shadow:var(--shadow-sm);padding:6px 10px 6px 7px;
+    font-size:13.5px;font-weight:600;
+  }
+  .artifact-comparative-matrix .kv{
+    width:28px;height:28px;flex:0 0 auto;
+    border:2px solid #000;border-radius:9px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;
+  }
+  .artifact-comparative-matrix .kv--yes{background:var(--lime)}
+  .artifact-comparative-matrix .kv--no{background:var(--cream);border:2px dashed #9CA3AF;color:#9CA3AF}
+
+  /* ---------- matrix grid ---------- */
+  .artifact-comparative-matrix .mwrap{margin-top:20px;overflow-x:auto;padding-bottom:4px}
+  .artifact-comparative-matrix .matrix{
+    display:grid;
+    grid-template-columns:minmax(252px,1.45fr) repeat(5,minmax(152px,1fr));
+    gap:10px;
+    min-width:1040px;
+  }
+
+  /* header cells */
+  .artifact-comparative-matrix .hcell--corner{
+    background:var(--ink);color:var(--white);
+    border:var(--border);border-radius:14px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;justify-content:center;gap:3px;
+    padding:14px 18px;min-height:122px;
+  }
+  .artifact-comparative-matrix .cornerlbl{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;letter-spacing:.07em;text-transform:uppercase}
+  .artifact-comparative-matrix .cornersub{font-size:11px;font-weight:600;color:#D1D5DB;letter-spacing:.04em;text-transform:uppercase}
+
+  .artifact-comparative-matrix .prod{
+    background:var(--white);
+    border:var(--border);border-radius:14px;box-shadow:var(--shadow);
+    padding:13px 14px;min-height:122px;
+    display:flex;flex-direction:column;justify-content:space-between;gap:9px;
+    min-width:0;
+  }
+  .artifact-comparative-matrix .prod--bs{background:var(--lime)}
+  .artifact-comparative-matrix .prod-logo{width:46px;height:46px;border-radius:50%;border:2.5px solid #000;box-shadow:var(--shadow-sm);object-fit:cover;display:block}
+  .artifact-comparative-matrix .prod-top{display:flex;align-items:center;gap:10px}
+  .artifact-comparative-matrix .prod-idx{
+    font-family:'Space Grotesk',sans-serif;font-size:11.5px;font-weight:700;
+    background:var(--ink);color:var(--lime);
+    border:2px solid var(--ink);border-radius:8px;
+    padding:2px 9px;width:max-content;box-shadow:var(--shadow-sm);
+  }
+  .artifact-comparative-matrix .prod-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16.5px;line-height:1.18;letter-spacing:-.01em}
+  .artifact-comparative-matrix .prod-name span{display:block;font-size:11.5px;font-weight:600;color:#6B7280;letter-spacing:.01em}
+  .artifact-comparative-matrix .prod--bs .prod-name span{color:rgba(0,0,0,.66)}
+  .artifact-comparative-matrix .src-pill{
+    font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    border:2px solid #000;border-radius:999px;background:var(--cream);
+    padding:3px 11px;width:max-content;white-space:nowrap;
+  }
+  .artifact-comparative-matrix .prod--bs .src-pill{background:var(--white)}
+
+  /* feature cells */
+  .artifact-comparative-matrix .fcard{
+    background:var(--white);
+    border:2.5px solid #000;border-radius:13px;box-shadow:var(--shadow-sm);
+    padding:11px 14px;display:flex;align-items:center;gap:11px;min-width:0;
+  }
+  .artifact-comparative-matrix .fcard h3{font-size:14.5px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+  .artifact-comparative-matrix .fcard .ico{width:20px;height:20px;margin-left:auto;opacity:.85}
+  .artifact-comparative-matrix .numchip{
+    width:27px;height:27px;flex:0 0 auto;
+    border:2.5px solid #000;border-radius:8px;
+    background:var(--white);
+    box-shadow:var(--shadow-sm);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;
+  }
+
+  /* mark cells */
+  .artifact-comparative-matrix .cell{display:flex;align-items:center;justify-content:center;min-width:0;padding:5px 0}
+  .artifact-comparative-matrix .m-yes{
+    width:46px;height:46px;flex:0 0 auto;
+    background:var(--lime);border:2.5px solid #000;border-radius:12px;
+    box-shadow:var(--shadow-sm);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .artifact-comparative-matrix .m-yes svg{width:24px;height:24px}
+  .artifact-comparative-matrix .m-no{
+    width:46px;height:46px;flex:0 0 auto;
+    background:var(--white);border:2px dashed #9CA3AF;border-radius:12px;
+    color:#9CA3AF;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .artifact-comparative-matrix .cell--bs{
+    background:var(--leaf-pale);
+    border:2.5px solid #000;border-radius:13px;box-shadow:var(--shadow-sm);
+    min-height:56px;
+  }
+  .artifact-comparative-matrix .m-bs{display:flex;align-items:center;justify-content:center}
+  .artifact-comparative-matrix .m-bs svg{width:26px;height:26px}
+
+  /* coverage row */
+  .artifact-comparative-matrix .scorlbl{
+    background:var(--ink);color:var(--white);
+    border:var(--border);border-radius:13px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;justify-content:center;gap:2px;
+    padding:12px 18px;min-height:74px;
+  }
+  .artifact-comparative-matrix .scorlbl b{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .artifact-comparative-matrix .scorlbl span{font-size:11px;font-weight:600;color:#D1D5DB}
+  .artifact-comparative-matrix .score{
+    background:var(--white);
+    border:2.5px solid #000;border-radius:13px;box-shadow:var(--shadow-sm);
+    padding:11px 14px;min-height:74px;
+    display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;
+  }
+  .artifact-comparative-matrix .score--bs{background:var(--lime)}
+  .artifact-comparative-matrix .snum{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;letter-spacing:-.01em;line-height:1.1}
+  .artifact-comparative-matrix .slbl{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6B7280}
+  .artifact-comparative-matrix .score--bs .slbl{color:rgba(0,0,0,.62)}
+  .artifact-comparative-matrix .bar{height:9px;border:2px solid #000;border-radius:99px;background:var(--white);overflow:hidden}
+  .artifact-comparative-matrix .bar i{display:block;height:100%;background:var(--lime)}
+  .artifact-comparative-matrix .score--bs .bar i{background:var(--ink)}
+
+  /* ---------- scope note ---------- */
+  .artifact-comparative-matrix .scope{
+    margin-top:18px;
+    background:var(--blue);
+    border:var(--border);border-radius:14px;box-shadow:var(--shadow);
+    padding:15px 18px;display:flex;align-items:flex-start;gap:13px;
+  }
+  .artifact-comparative-matrix .scope .icon-chip{background:var(--white)}
+  .artifact-comparative-matrix .scope p{font-size:14.5px;font-weight:600;line-height:1.55;align-self:center}
+
+  .artifact-comparative-matrix .icon-chip{width:40px;height:40px;border-radius:11px;flex:0 0 auto;background:rgba(255,255,255,.82);display:flex;align-items:center;justify-content:center}
+  .artifact-comparative-matrix .icon-chip .ico{width:22px;height:22px}
+
+  /* ---------- sources ---------- */
+  .artifact-comparative-matrix .src-head{margin-top:36px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .artifact-comparative-matrix .src-head h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em}
+  .artifact-comparative-matrix .src-head .rule{flex:1 1 120px;height:0;border-top:3px dashed rgba(0,0,0,.28)}
+  .artifact-comparative-matrix .srcgrid{margin-top:16px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .artifact-comparative-matrix .src{
+    background:var(--white);
+    border:2.5px solid #000;border-radius:13px;box-shadow:var(--shadow-sm);
+    padding:13px 15px;min-width:0;
+  }
+  .artifact-comparative-matrix .srcline{display:flex;align-items:center;gap:10px}
+  .artifact-comparative-matrix .sref{
+    font-family:'Space Grotesk',sans-serif;font-size:11.5px;font-weight:700;
+    background:var(--ink);color:var(--lime);
+    border:2px solid var(--ink);border-radius:7px;padding:1px 8px;flex:0 0 auto;
+  }
+  .artifact-comparative-matrix .sname{font-size:14.5px;font-weight:700;line-height:1.35;min-width:0}
+  .artifact-comparative-matrix .sname b{letter-spacing:-.01em}
+  .artifact-comparative-matrix .src-url{
+    margin-top:9px;font-size:11px;font-weight:600;color:var(--soft);
+    word-break:break-all;line-height:1.5;
+    background:var(--cream);border:2px solid #000;border-radius:8px;
+    padding:6px 10px;
+  }
+
+  .artifact-comparative-matrix .canvas-cap{
+    margin-top:26px;text-align:center;font-size:14.5px;color:var(--soft);font-weight:500;
+  }
+  .artifact-comparative-matrix .canvas-cap b{color:var(--ink)}
+  .artifact-comparative-matrix .canvas-cap .t-lime{box-shadow:inset 0 -9px 0 rgba(163,230,83,.7)}
+  .artifact-comparative-matrix .canvas-cap .t-blue{box-shadow:inset 0 -9px 0 rgba(96,165,250,.55)}
+
+  /* ---------- stats band ---------- */
+  .artifact-comparative-matrix .stats{background:var(--ink);color:var(--white);border-top:var(--border)}
+  .artifact-comparative-matrix .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding-top:44px;padding-bottom:44px}
+  .artifact-comparative-matrix .stat .num{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;
+    color:var(--lime);letter-spacing:-.02em;line-height:1.1;
+  }
+  .artifact-comparative-matrix .stat .lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:8px;color:#D1D5DB}
+
+  /* ---------- footer ---------- */
+  .artifact-comparative-matrix footer{background:var(--ink);color:var(--white);border-top:var(--border)}
+  .artifact-comparative-matrix .foot{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;flex-wrap:wrap}
+  .artifact-comparative-matrix .foot .brandline{display:flex;align-items:center;gap:11px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+  .artifact-comparative-matrix .foot .brandline .print{background:var(--lime);color:#000;border-radius:7px;padding:0 7px;border:2px solid #000}
+  .artifact-comparative-matrix .foot .mid{font-size:13px;color:#9CA3AF}
+  .artifact-comparative-matrix .foot .right{font-size:12px;color:var(--lime);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1060px){
+    .artifact-comparative-matrix .hero-grid{grid-template-columns:1fr;gap:40px}
+    .artifact-comparative-matrix .kiosk-card{justify-self:start}
+    .artifact-comparative-matrix h1{font-size:44px}
+    .artifact-comparative-matrix .stats .wrap{grid-template-columns:repeat(2,1fr)}
+    .artifact-comparative-matrix .srcgrid{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .artifact-comparative-matrix .wrap{padding:0 20px}
+    .artifact-comparative-matrix .hero{padding:38px 0 46px}
+    .artifact-comparative-matrix section{padding:44px 0 48px}
+    .artifact-comparative-matrix h1{font-size:36px}
+    .artifact-comparative-matrix h1 .hl{max-width:100%;padding:2px 10px 6px}
+    .artifact-comparative-matrix h2{font-size:27px}
+    .artifact-comparative-matrix .badge{max-width:100%;white-space:normal}
+    .artifact-comparative-matrix .mwrap{overflow:visible}
+    .artifact-comparative-matrix .matrix{display:block;min-width:0}
+    .artifact-comparative-matrix .hcell--corner,.artifact-comparative-matrix .matrix>.prod{display:none}
+    .artifact-comparative-matrix .fcard{margin-top:20px;background:var(--lime)}
+    .artifact-comparative-matrix .cell{min-height:48px;justify-content:space-between;padding:7px 12px;border-bottom:1px solid #d1d5db}
+    .artifact-comparative-matrix .cell::before{font-size:13px;font-weight:700;color:var(--ink)}
+    .artifact-comparative-matrix .cell:nth-child(6n + 2)::before{content:'Smart Print'}
+    .artifact-comparative-matrix .cell:nth-child(6n + 3)::before{content:'PaperCut MF'}
+    .artifact-comparative-matrix .cell:nth-child(6n + 4)::before{content:'Printix'}
+    .artifact-comparative-matrix .cell:nth-child(6n + 5)::before{content:'PrinterOn Public'}
+    .artifact-comparative-matrix .cell:nth-child(6n)::before{content:'ePRINTit'}
+    .artifact-comparative-matrix .cell--bs{background:var(--leaf-pale);border:2px solid #000;border-radius:10px}
+    .artifact-comparative-matrix .m-yes,.artifact-comparative-matrix .m-no{width:34px;height:34px;border-radius:9px}
+    .artifact-comparative-matrix .m-yes svg,.artifact-comparative-matrix .m-no svg{width:19px;height:19px}
+    .artifact-comparative-matrix .scorlbl{margin-top:28px}
+    .artifact-comparative-matrix .score{margin-top:10px}
+    .artifact-comparative-matrix .score::before{font-size:13px;font-weight:700}
+    .artifact-comparative-matrix .score:nth-last-child(5)::before{content:'Smart Print'}
+    .artifact-comparative-matrix .score:nth-last-child(4)::before{content:'PaperCut MF'}
+    .artifact-comparative-matrix .score:nth-last-child(3)::before{content:'Printix'}
+    .artifact-comparative-matrix .score:nth-last-child(2)::before{content:'PrinterOn Public'}
+    .artifact-comparative-matrix .score:last-child::before{content:'ePRINTit'}
+    .artifact-comparative-matrix .stats .wrap{grid-template-columns:1fr;gap:22px}
+    .artifact-comparative-matrix .foot{flex-direction:column;align-items:flex-start}
+  }
+
+  /* ---------- print ---------- */
+  @media print{
+    .artifact-comparative-matrix section, .artifact-comparative-matrix .hero, .artifact-comparative-matrix .stats{break-inside:avoid;page-break-inside:avoid}
+    .artifact-comparative-matrix .prod, .artifact-comparative-matrix .fcard, .artifact-comparative-matrix .score, .artifact-comparative-matrix .scorlbl, .artifact-comparative-matrix .hcell--corner, .artifact-comparative-matrix .src, .artifact-comparative-matrix .keychip, .artifact-comparative-matrix .scope, .artifact-comparative-matrix .m-yes, .artifact-comparative-matrix .m-no, .artifact-comparative-matrix .cell--bs{break-inside:avoid;page-break-inside:avoid}
+  }

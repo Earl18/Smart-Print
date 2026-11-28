@@ -134,7 +134,7 @@ export default function AdminPage() {
       />
 
       {/* Active section */}
-      <div className="mt-5" role="tabpanel">
+      <div key={tab} className="dashboard-section-enter mt-5" role="tabpanel">
         {tab === 'overview' ? <OverviewSection user={user} now={now} /> : null}
         {tab === 'licenses' ? <LicensesSection user={user} bump={bump} now={now} /> : null}
         {tab === 'operators' ? <OperatorsSection user={user} bump={bump} now={now} /> : null}

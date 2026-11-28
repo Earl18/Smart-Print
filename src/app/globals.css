@@ -2,6 +2,19 @@
 @import "tw-animate-css";
 @import "../kiosk/kiosk.css";
 
+@keyframes dashboard-section-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dashboard-section-enter {
+  animation: dashboard-section-enter 220ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-section-enter { animation: none; }
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

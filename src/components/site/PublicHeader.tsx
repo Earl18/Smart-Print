@@ -19,12 +19,43 @@ const NAV = [
   { href: '/contact', label: 'Contact' },
 ] as const
 
+const RESOURCES = [
+  { href: '/resources/cebu-pitch', label: 'Smart Print PowerPoint' },
+  { href: '/resources/empathy-journey-map', label: 'Empathy Journey Map' },
+  { href: '/resources/problem-tree', label: 'Problem Tree' },
+  { href: '/resources/bmc', label: 'Business Model Canvas' },
+  { href: '/resources/vpc', label: 'Value Proposition Canvas' },
+  { href: '/resources/comparative-matrix', label: 'Comparative Matrix' },
+] as const
+
 export function PublicHeader() {
   const { user, signOut } = useAuth()
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
   const [accountOpen, setAccountOpen] = useState(false)
   const accountRef = useRef<HTMLDivElement | null>(null)
+  const resourcesRef = useRef<HTMLDetailsElement | null>(null)
+
+  useEffect(() => {
+    if (resourcesRef.current) resourcesRef.current.open = false
+  }, [pathname])
+
+  useEffect(() => {
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (resourcesRef.current && !resourcesRef.current.contains(event.target as Node)) {
+        resourcesRef.current.open = false
+      }
+    }
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && resourcesRef.current) resourcesRef.current.open = false
+    }
+    window.addEventListener('pointerdown', closeOnOutsideClick)
+    window.addEventListener('keydown', closeOnEscape)
+    return () => {
+      window.removeEventListener('pointerdown', closeOnOutsideClick)
+      window.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [])
 
   useEffect(() => {
     if (!accountOpen) return
@@ -65,6 +96,23 @@ export function PublicHeader() {
               </Link>
             )
           })}
+          <details ref={resourcesRef} className="group relative">
+            <summary className={cn(
+              'flex cursor-pointer list-none items-center gap-1 rounded-lg px-3 py-2 font-display text-sm font-bold transition-colors marker:hidden hover:bg-klime [&::-webkit-details-marker]:hidden',
+              pathname.startsWith('/resources/') && 'bg-black text-white hover:bg-black',
+            )}>
+              Resources <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
+            </summary>
+            <div className="absolute right-0 top-[calc(100%+10px)] z-50 w-72 rounded-xl border-[3px] border-black bg-kpaper p-2 shadow-[5px_5px_0_#000]">
+              {RESOURCES.map((item) => (
+                <Link key={item.href} href={item.href} aria-current={pathname === item.href ? 'page' : undefined}
+                  onClick={() => { if (resourcesRef.current) resourcesRef.current.open = false }}
+                  className="block rounded-lg px-3 py-2.5 font-display text-sm font-bold hover:bg-klime focus-visible:bg-klime">
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </details>
         </nav>
 
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
@@ -174,6 +222,25 @@ export function PublicHeader() {
                   {item.label}
                 </Link>
               ))}
+              <details className="group">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between rounded-xl border-[3px] border-black bg-white px-4 font-display text-base font-bold shadow-[4px_4px_0_#000] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
+                  Resources <ChevronDown className="size-5 transition-transform group-open:rotate-180" aria-hidden />
+                </summary>
+                <ul className="ml-6 mt-3 border-l-2 border-black/50 pl-4">
+                  {RESOURCES.map((item) => (
+                    <li key={item.href} className="relative before:absolute before:-left-4 before:top-1/2 before:w-3 before:border-t-2 before:border-black/50">
+                      <Link href={item.href} aria-current={pathname === item.href ? 'page' : undefined}
+                        onClick={() => setMenuOpen(false)}
+                        className={cn(
+                          'flex min-h-11 items-center rounded-lg px-3 py-2 font-display text-sm font-bold hover:bg-klime focus-visible:bg-klime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
+                          pathname === item.href && 'bg-klime',
+                        )}>
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
               <NBDownloadLink className="mt-2" onNavigate={() => setMenuOpen(false)} />
               {user ? (
                 <Link

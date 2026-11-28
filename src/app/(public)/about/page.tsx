@@ -39,10 +39,9 @@ const VALUES = [
 ] as const
 
 const TEAM = [
-  { name: 'Ana Reyes', role: 'Chief Executive' },
-  { name: 'Marco Dela Cruz', role: 'Kiosk Operations Lead' },
-  { name: 'Lia Santos', role: 'Regional Kiosk Operator' },
-  { name: 'Bea Lim', role: 'Support & Refunds Lead' },
+  { name: 'Earl Justine Sierra', role: 'Hacker' },
+  { name: 'Dane Ralph Nacario', role: 'Hustler' },
+  { name: 'Jared Castillon', role: 'Hipster' },
 ] as const
 
 export default function AboutPage() {
@@ -71,11 +70,11 @@ export default function AboutPage() {
           <div>
             <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Our story</h2>
             <p className="mt-2 font-medium text-black/65">
-              Started in Manila after one too many 11 PM print-shop queues.
+              Started in Cebu after one too many 11 PM print-shop queues.
             </p>
             <div className="mt-6 max-w-3xl space-y-4 font-medium text-black/75">
               <p>
-                Smart Print began in 2024 with a simple observation: nobody needs a print shop — they
+                Smart Print began in 2026 with a simple observation: nobody needs a print shop — they
                 need a printer at the moment they need one. Students rushing a paper before class and
                 workers printing a form before a meeting were both walking out of their way, then
                 waiting in line, for two pages.
@@ -87,7 +86,7 @@ export default function AboutPage() {
                 file is deleted the second the last page lands in the tray.
               </p>
               <p>
-                Today kiosks run across Metro Manila, Cebu and Davao, with more added as operators join
+                Today kiosks run across Metro Cebu, Manila, Davao and Iloilo, with more added as operators join
                 the network. Every kiosk is checked for paper, toner, cash and connectivity around the
                 clock, because a printer you cannot trust is not worth walking to.
               </p>
@@ -101,7 +100,7 @@ export default function AboutPage() {
               “A printer you pass on the way, not a trip you plan around.”
             </blockquote>
             <p className="mt-3 text-sm font-semibold text-black/70">
-              — the note our first kiosk was sketched on, Quiapo, 2024
+              — the note our first kiosk was sketched on, Cebu, 2026
             </p>
           </StickerCard>
         </div>
@@ -150,9 +149,9 @@ export default function AboutPage() {
         <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
           <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">The team</h2>
           <p className="mt-2 font-medium text-black/65">
-            The people keeping the fleet printing — from the head office to the kiosk floor.
+            The three people building, growing, and shaping Smart Print.
           </p>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {TEAM.map((member, i) => (
               <li key={member.name}>
                 <StickerCard rotate={i % 2 === 0 ? -1 : 1} className="flex h-full flex-col gap-3 p-5">
@@ -186,7 +185,7 @@ export default function AboutPage() {
                 Come see a kiosk for yourself.
               </h2>
               <p className="mt-2 font-medium text-black/65">
-                Six locations across Metro Manila, Cebu, Davao and Iloilo — check live status before you go.
+                Six locations across Metro Cebu, Manila, Davao and Iloilo — check live status before you go.
               </p>
             </div>
             <NBButton

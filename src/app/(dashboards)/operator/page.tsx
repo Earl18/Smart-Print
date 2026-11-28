@@ -83,6 +83,7 @@ export default function OperatorPage() {
       />
 
       {/* Sections */}
+      <div key={tab} className="dashboard-section-enter">
       {tab === 'overview' ? <OverviewSection user={user} kiosks={kiosks} /> : null}
       {tab === 'sales' ? <SalesSection user={user} kiosks={kiosks} /> : null}
       {tab === 'incidents' ? <IncidentsSection user={user} kiosks={kiosks} bump={bump} /> : null}
@@ -114,6 +115,7 @@ export default function OperatorPage() {
           bump={bump}
         />
       ) : null}
+      </div>
 
       <div aria-hidden className="pb-24 sm:pb-0" />
 

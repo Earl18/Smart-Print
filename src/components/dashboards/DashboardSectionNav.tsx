@@ -1,8 +1,9 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useRouter } from 'next/navigation'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { LogOut, Menu, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useAuth } from '@/lib/auth/AuthProvider'
@@ -27,6 +28,11 @@ export function DashboardSectionNav<T extends string>({
   const router = useRouter()
   const [menuOpen, setMenuOpen] = useState(false)
   const [target, setTarget] = useState<HTMLElement | null>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const pendingSection = useRef<T | null>(null)
+  const reduceMotion = useReducedMotion()
+  const duration = reduceMotion ? 0 : 0.26
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
@@ -37,6 +43,7 @@ export function DashboardSectionNav<T extends string>({
 
   useEffect(() => {
     if (!menuOpen) return
+    closeRef.current?.focus()
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setMenuOpen(false)
     }
@@ -45,8 +52,16 @@ export function DashboardSectionNav<T extends string>({
   }, [menuOpen])
 
   const select = (id: T) => {
-    onSelect(id)
+    pendingSection.current = id
     setMenuOpen(false)
+  }
+
+  const finishClose = () => {
+    if (pendingSection.current !== null) {
+      onSelect(pendingSection.current)
+      pendingSection.current = null
+    }
+    triggerRef.current?.focus()
   }
 
   const handleSignOut = async () => {
@@ -60,6 +75,7 @@ export function DashboardSectionNav<T extends string>({
   return createPortal(
     <div className={cn('hidden sm:block', className)}>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setMenuOpen(true)}
         aria-label={`Open ${label.toLowerCase()} menu`}
@@ -69,14 +85,23 @@ export function DashboardSectionNav<T extends string>({
         <Menu className="size-5" strokeWidth={2.5} aria-hidden />
       </button>
 
+      <AnimatePresence onExitComplete={finishClose}>
       {menuOpen ? (
-        <div
+        <motion.div
           className="fixed inset-0 z-50 hidden bg-black/50 sm:flex"
+          initial={{ backgroundColor: 'rgba(0, 0, 0, 0)' }}
+          animate={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }}
+          exit={{ backgroundColor: 'rgba(0, 0, 0, 0)' }}
+          transition={{ duration }}
           onClick={() => setMenuOpen(false)}
           role="presentation"
         >
-          <div
+          <motion.div
             className="kb-scroll ml-auto flex h-full w-full max-w-sm flex-col overflow-y-auto border-l-[3px] border-black bg-kpaper"
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ duration, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
             role="dialog"
             aria-modal="true"
@@ -85,6 +110,7 @@ export function DashboardSectionNav<T extends string>({
             <div className="flex items-center justify-between border-b-[3px] border-black px-4 py-3.5">
               <span className="font-display text-lg font-bold">Menu</span>
               <button
+                ref={closeRef}
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close menu"
@@ -120,9 +146,10 @@ export function DashboardSectionNav<T extends string>({
                 Sign out
               </button>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       ) : null}
+      </AnimatePresence>
     </div>,
     target,
   )
