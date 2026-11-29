@@ -1,0 +1,182 @@
+.pitch-presenter { background: #efede5; }
+
+.pitch-presenter .pitch-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 0 0;
+}
+
+.pitch-present-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 18px;
+  border: 3px solid #000;
+  border-radius: 12px;
+  background: #a3e635;
+  color: #000;
+  box-shadow: 4px 4px 0 #000;
+  font: 700 14px 'Space Grotesk', 'Inter', sans-serif;
+  cursor: pointer;
+}
+
+.pitch-present-button:hover { background: #bef264; }
+.pitch-present-button:focus-visible,
+.pitch-controls button:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+
+.pitch-presenter.is-presenting {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #171717;
+}
+
+.pitch-presenter.is-presenting .pitch-toolbar { display: none; }
+.pitch-presenter.is-presenting .artifact-cebu-pitch {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+.pitch-presenter.is-presenting #deck {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.pitch-presenter.is-presenting .artifact-cebu-pitch .frame {
+  display: none;
+  flex: none;
+  width: var(--pitch-width) !important;
+  height: var(--pitch-height) !important;
+  margin: 0;
+  outline: none;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .35);
+}
+.pitch-presenter.is-presenting .artifact-cebu-pitch .frame[data-active="true"] { display: block; }
+.pitch-presenter.is-presenting .frame .slide {
+  transform: scale(var(--pitch-scale-x), var(--pitch-scale-y)) !important;
+  transform-origin: top left !important;
+}
+
+.pitch-side {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  bottom: 0;
+  width: clamp(48px, 12%, 140px);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pitch-side--previous { left: 0; }
+.pitch-side--next { right: 0; }
+.pitch-side:disabled { cursor: default; }
+.pitch-side:focus-visible { outline: 3px solid #60a5fa; outline-offset: -3px; }
+
+.pitch-controls {
+  position: absolute;
+  right: 16px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 16px;
+  display: flex;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, .88);
+  color: #fff;
+  font: 700 14px 'Space Grotesk', 'Inter', sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pitch-controls button {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pitch-controls button:hover:not(:disabled) { background: #333; }
+.pitch-controls button:disabled { opacity: .35; cursor: default; }
+.pitch-controls .pitch-exit { margin-left: 6px; background: #a3e635; color: #000; }
+.pitch-controls .pitch-exit:hover { background: #bef264; }
+.pitch-count { min-width: 58px; text-align: center; }
+.pitch-controls-reveal {
+  position: absolute;
+  z-index: 10;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 240px;
+  max-width: 100%;
+  height: 72px;
+  margin: 0 auto;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pitch-controls-reveal:focus-visible { outline: 3px solid #60a5fa; outline-offset: -3px; }
+
+@media (max-width: 1328px) {
+  .pitch-presenter .pitch-toolbar { padding-right: 24px; padding-left: 24px; }
+}
+@media (max-width: 760px), (max-width: 1200px) and (max-height: 600px) {
+  .pitch-presenter.is-presenting #deck { padding: 0; }
+  .pitch-presenter.is-presenting .pitch-controls {
+    z-index: 10;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    gap: 4px;
+    padding: 4px;
+    background: rgba(0, 0, 0, .78);
+  }
+  .pitch-presenter.is-presenting .pitch-controls button { width: 38px; height: 38px; }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .pitch-presenter.is-presenting {
+    inset: auto;
+    top: 0;
+    left: 100dvw;
+    width: 100dvh;
+    height: 100dvw;
+    transform: rotate(90deg);
+    transform-origin: top left;
+  }
+}
+@media print {
+  .pitch-presenter .pitch-toolbar,
+  .pitch-controls,
+  .pitch-controls-reveal,
+  .pitch-side { display: none !important; }
+  .pitch-presenter.is-presenting { position: static; display: block; overflow: visible; background: #fff; }
+  .pitch-presenter.is-presenting .artifact-cebu-pitch #deck { display: block; padding: 0; }
+  .pitch-presenter.is-presenting .artifact-cebu-pitch .frame {
+    display: block;
+    width: 1280px !important;
+    height: 720px !important;
+    margin: 0 auto;
+    box-shadow: none;
+  }
+  .pitch-presenter.is-presenting .artifact-cebu-pitch .frame .slide { transform: none !important; }
+}

@@ -98,7 +98,7 @@ export function PublicHeader() {
           })}
           <details ref={resourcesRef} className="group relative">
             <summary className={cn(
-              'flex cursor-pointer list-none items-center gap-1 rounded-lg px-3 py-2 font-display text-sm font-bold transition-colors marker:hidden hover:bg-klime [&::-webkit-details-marker]:hidden',
+              'flex cursor-pointer list-none select-none items-center gap-1 rounded-lg px-3 py-2 font-display text-sm font-bold transition-colors marker:hidden hover:bg-klime [&::-webkit-details-marker]:hidden',
               pathname.startsWith('/resources/') && 'bg-black text-white hover:bg-black',
             )}>
               Resources <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
@@ -223,7 +223,7 @@ export function PublicHeader() {
                 </Link>
               ))}
               <details className="group">
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between rounded-xl border-[3px] border-black bg-white px-4 font-display text-base font-bold shadow-[4px_4px_0_#000] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-14 cursor-pointer list-none select-none items-center justify-between rounded-xl border-[3px] border-black bg-white px-4 font-display text-base font-bold shadow-[4px_4px_0_#000] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
                   Resources <ChevronDown className="size-5 transition-transform group-open:rotate-180" aria-hidden />
                 </summary>
                 <ul className="ml-6 mt-3 border-l-2 border-black/50 pl-4">

@@ -255,11 +255,15 @@
     .artifact-empathy-journey-map h2{font-size:27px}
     .artifact-empathy-journey-map .k-badge-row{grid-template-columns:1fr}
     .artifact-empathy-journey-map .badge{white-space:normal}
-    .artifact-empathy-journey-map .user-center{align-items:flex-start}
-    .artifact-empathy-journey-map .empathy-map{grid-template-columns:1fr;grid-template-rows:auto;overflow:visible}
+    .artifact-empathy-journey-map .user-center{flex-direction:column;align-items:center;gap:12px;padding:18px;text-align:center}
+    .artifact-empathy-journey-map .user-center .badge{justify-content:center;max-width:100%}
+    .artifact-empathy-journey-map .empathy-map{grid-template-columns:1fr;grid-template-rows:auto;overflow:hidden}
     .artifact-empathy-journey-map .quad{min-height:0;padding:22px;border-right:0;border-bottom:var(--border)}
-    .artifact-empathy-journey-map .quad--feels{border-bottom:0}
-    .artifact-empathy-journey-map .emblem{position:static;transform:none;justify-self:center;margin:24px 0 36px}
+    .artifact-empathy-journey-map .quad--says{order:1}
+    .artifact-empathy-journey-map .quad--thinks{order:2;padding-bottom:62px}
+    .artifact-empathy-journey-map .quad--does{order:4;padding-top:72px}
+    .artifact-empathy-journey-map .quad--feels{order:5;border-bottom:0}
+    .artifact-empathy-journey-map .emblem{position:relative;top:auto;left:auto;order:3;transform:none;justify-self:center;margin:-50px 0}
     .artifact-empathy-journey-map .emblem-ring img{width:84px;height:84px}
     .artifact-empathy-journey-map .steps{grid-template-columns:1fr;gap:18px;margin-top:28px}
     .artifact-empathy-journey-map .step{min-height:0}
@@ -268,6 +272,9 @@
     .artifact-empathy-journey-map .curve svg{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
     .artifact-empathy-journey-map .curve::after{content:'Rushed → Frustrated → Uncertain → Reassured → Relieved';display:block;margin-top:12px;padding:16px;border-left:5px solid var(--lime);background:var(--white);font-size:15px;font-weight:700;line-height:1.7}
     .artifact-empathy-journey-map .stats .wrap{grid-template-columns:1fr;gap:22px}
+    .artifact-empathy-journey-map .stats .stat{text-align:center}
+    .artifact-empathy-journey-map .tp-badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .artifact-empathy-journey-map .tp-badges .badge{width:100%;min-width:0;min-height:42px;justify-content:center;text-align:center}
     .artifact-empathy-journey-map .compare{grid-template-columns:1fr;gap:18px}
     .artifact-empathy-journey-map .foot{flex-direction:column;align-items:flex-start}
   }

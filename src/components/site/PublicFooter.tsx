@@ -4,8 +4,8 @@ import { KioskLogo } from '@/kiosk/components/Logo'
 export function PublicFooter() {
   return (
     <footer className="mt-auto border-t-[3px] border-black bg-kpaper">
-      <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
-        <div>
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-4 py-10 sm:gap-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+        <div className="col-span-2 sm:col-span-1">
           <div className="flex items-center gap-2.5">
             <KioskLogo className="size-12" alt="" />
             <span className="font-display text-lg font-bold leading-none tracking-tight">
@@ -40,16 +40,16 @@ export function PublicFooter() {
           </ul>
         </nav>
 
-        <nav aria-label="Legal">
+        <nav aria-label="Legal" className="col-span-2 sm:col-span-1">
           <h2 className="font-display text-sm font-bold uppercase tracking-wide">Legal</h2>
-          <ul className="mt-3 space-y-2 text-sm font-semibold">
+          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold sm:block sm:space-y-2">
             <li><Link className="hover:underline" href="/privacy">Privacy policy</Link></li>
             <li><Link className="hover:underline" href="/terms">Terms of service</Link></li>
           </ul>
         </nav>
       </div>
       <div className="border-t-[3px] border-black">
-        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs font-bold text-black/60 sm:px-6">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-start gap-2 px-4 py-4 text-xs font-bold text-black/60 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <span>© {new Date().getFullYear()} Smart Print · smartprint.example</span>
           <span>Files are deleted from the kiosk after printing.</span>
         </div>

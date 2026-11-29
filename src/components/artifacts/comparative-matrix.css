@@ -306,6 +306,11 @@
     .artifact-comparative-matrix h1 .hl{max-width:100%;padding:2px 10px 6px}
     .artifact-comparative-matrix h2{font-size:27px}
     .artifact-comparative-matrix .badge{max-width:100%;white-space:normal}
+    .artifact-comparative-matrix .k-badge-row{display:grid;grid-template-columns:minmax(0,1fr)}
+    .artifact-comparative-matrix .k-badge-row .badge{min-width:0;justify-content:center;text-align:center}
+    .artifact-comparative-matrix .keyrow{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+    .artifact-comparative-matrix .keylab{justify-self:start}
+    .artifact-comparative-matrix .keychip{width:100%;min-width:0;min-height:50px;border-radius:12px;padding:8px 12px}
     .artifact-comparative-matrix .mwrap{overflow:visible}
     .artifact-comparative-matrix .matrix{display:block;min-width:0}
     .artifact-comparative-matrix .hcell--corner,.artifact-comparative-matrix .matrix>.prod{display:none}

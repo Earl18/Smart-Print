@@ -6,6 +6,7 @@ import { ProblemTree } from '@/components/artifacts/problem-tree'
 import { Bmc } from '@/components/artifacts/bmc'
 import { Vpc } from '@/components/artifacts/vpc'
 import { ComparativeMatrix } from '@/components/artifacts/comparative-matrix'
+import { PitchPresenter } from '@/components/artifacts/PitchPresenter'
 
 const resources = {
   'cebu-pitch': { title: 'Cebu Pitch', Component: CebuPitch },
@@ -31,5 +32,6 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
   const { slug } = await params
   const resource = resources[slug as ResourceSlug]
   if (!resource) notFound()
+  if (slug === 'cebu-pitch') return <PitchPresenter><CebuPitch /></PitchPresenter>
   return <resource.Component />
 }

@@ -230,14 +230,18 @@
     .artifact-problem-tree .tree-stage{display:flex;flex-direction:column;gap:16px;padding:20px;container-type:normal;overflow:visible}
     .artifact-problem-tree .tree-stage svg.scene,.artifact-problem-tree .legend{display:none}
     .artifact-problem-tree .node,.artifact-problem-tree .node:hover{position:static;transform:none;width:100%;gap:12px;padding:16px;box-shadow:var(--shadow-sm)}
-    .artifact-problem-tree .node--cause{order:1}
+    .artifact-problem-tree .node--effect{order:1}
     .artifact-problem-tree .node--core{order:2}
-    .artifact-problem-tree .node--effect{order:3}
+    .artifact-problem-tree .node--cause{order:3}
+    .artifact-problem-tree .node--core{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;row-gap:12px;align-items:start}
+    .artifact-problem-tree .node--core .corner-pill{grid-column:1/-1;justify-self:center;margin:0}
+    .artifact-problem-tree .node--core .icon-chip{align-self:start}
     .artifact-problem-tree .node .icon-chip,.artifact-problem-tree .node--core .icon-chip{width:36px;height:36px;border-radius:9px}
     .artifact-problem-tree .node h3,.artifact-problem-tree .node--core h3{font-size:16px}
     .artifact-problem-tree .node p,.artifact-problem-tree .node--core p{font-size:14px;margin-top:4px}
     .artifact-problem-tree .corner-pill{position:static;display:inline-block;margin-bottom:8px;padding:3px 9px;font-size:10px}
     .artifact-problem-tree .stats .wrap{grid-template-columns:1fr;gap:22px}
+    .artifact-problem-tree .stats .stat{text-align:center}
     .artifact-problem-tree .foot{flex-direction:column;align-items:flex-start}
   }
 
