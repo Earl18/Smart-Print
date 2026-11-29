@@ -3,12 +3,14 @@
 .pitch-presenter .pitch-toolbar {
   display: flex;
   justify-content: flex-end;
+  gap: 16px;
   max-width: 1280px;
   margin: 0 auto;
   padding: 20px 0 0;
 }
 
-.pitch-present-button {
+.pitch-present-button,
+.pitch-export-button {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
@@ -23,8 +25,13 @@
   cursor: pointer;
 }
 
+.pitch-export-button { background: #fffdf5; }
+.pitch-export-button:hover { background: #fff; }
+.pitch-export-button:disabled { cursor: progress; opacity: .65; }
+.pitch-export-error { max-width: 1280px; margin: 10px auto 0; color: #b91c1c; font: 600 13px 'Inter', sans-serif; text-align: right; }
 .pitch-present-button:hover { background: #bef264; }
 .pitch-present-button:focus-visible,
+.pitch-export-button:focus-visible,
 .pitch-controls button:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
 
 .pitch-presenter.is-presenting {
@@ -141,6 +148,9 @@
 
 @media (max-width: 1328px) {
   .pitch-presenter .pitch-toolbar { padding-right: 24px; padding-left: 24px; }
+}
+@media (max-width: 480px) {
+  .pitch-presenter .pitch-toolbar { flex-wrap: wrap; justify-content: center; gap: 12px; padding-right: 12px; padding-left: 12px; }
 }
 @media (max-width: 760px), (max-width: 1200px) and (max-height: 600px) {
   .pitch-presenter.is-presenting #deck { padding: 0; }

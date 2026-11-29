@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, FileDown, Maximize2, X } from 'lucide-react'
 import './pitch-presenter.css'
 
 const SLIDE_COUNT = 11
@@ -17,6 +17,8 @@ export function PitchPresenter({ children }: { children: React.ReactNode }) {
   const [presenting, setPresenting] = useState(false)
   const [controlsVisible, setControlsVisible] = useState(true)
   const [slideIndex, setSlideIndex] = useState(0)
+  const [exporting, setExporting] = useState(false)
+  const [exportError, setExportError] = useState(false)
   const [viewport, setViewport] = useState({ width: 1280, height: 800 })
 
   const revealControls = useCallback(() => {
@@ -63,6 +65,54 @@ export function PitchPresenter({ children }: { children: React.ReactNode }) {
         // The CSS landscape layout remains available when orientation lock is unsupported.
       }
     }).catch(() => {})
+  }
+
+  const exportPdf = async () => {
+    if (exporting) return
+    setExporting(true)
+    setExportError(false)
+    try {
+      const slides = rootRef.current?.querySelectorAll<HTMLElement>('.artifact-cebu-pitch .frame .slide')
+      if (!slides?.length) throw new Error('No slides found')
+
+      const [{ toBlob }, { PDFDocument }] = await Promise.all([
+        import('html-to-image'),
+        import('pdf-lib'),
+        document.fonts.ready,
+      ])
+      await Promise.all(Array.from(rootRef.current?.querySelectorAll<HTMLImageElement>('.artifact-cebu-pitch img') ?? []).map(
+        (image) => image.decode().catch(() => {}),
+      ))
+
+      const pdf = await PDFDocument.create()
+      for (const slide of slides) {
+        const image = await toBlob(slide, {
+          width: 1280,
+          height: 720,
+          pixelRatio: 1,
+          style: { transform: 'none', transformOrigin: 'top left' },
+        })
+        if (!image) throw new Error('Could not capture slide')
+        const embedded = await pdf.embedPng(await image.arrayBuffer())
+        const page = pdf.addPage([960, 540])
+        page.drawImage(embedded, { x: 0, y: 0, width: 960, height: 540 })
+      }
+
+      const bytes = await pdf.save()
+      const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: 'application/pdf' }))
+      const link = document.createElement('a')
+      link.href = url
+      link.download = 'Smart Print Powerpoint Presentation.pdf'
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      setTimeout(() => URL.revokeObjectURL(url), 60_000)
+    } catch (error) {
+      console.error('PDF export failed', error)
+      setExportError(true)
+    } finally {
+      setExporting(false)
+    }
   }
 
   useEffect(() => {
@@ -156,11 +206,16 @@ export function PitchPresenter({ children }: { children: React.ReactNode }) {
     <div ref={rootRef} className={`pitch-presenter${presenting ? ' is-presenting' : ''}`} style={presentationStyle}
       role={presenting ? 'dialog' : undefined} aria-modal={presenting || undefined} aria-label={presenting ? 'Slide presentation' : undefined}>
       <div className="pitch-toolbar">
+        <button type="button" onClick={exportPdf} className="pitch-export-button" disabled={exporting}>
+          <FileDown size={18} strokeWidth={2.5} aria-hidden="true" />
+          {exporting ? 'Exporting PDF…' : 'Export PDF'}
+        </button>
         <button ref={startRef} type="button" onClick={open} className="pitch-present-button">
           <Maximize2 size={18} strokeWidth={2.5} aria-hidden="true" />
           Present slides
         </button>
       </div>
+      {exportError && <p className="pitch-export-error" role="alert">Couldn&apos;t export the PDF. Please try again.</p>}
       {children}
       {presenting && (
         <>

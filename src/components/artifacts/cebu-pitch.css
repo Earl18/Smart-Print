@@ -338,7 +338,7 @@
 .artifact-cebu-pitch #ds5 .nb-table td {padding:11px 14px; font-size:13px;}
 .artifact-cebu-pitch #ds5 .row-som td {background:rgba(163,230,53,0.35);}
 .artifact-cebu-pitch #ds5 .rev {font-weight:700; font-size:16.5px; color:var(--ink);}
-.artifact-cebu-pitch #ds5 .rev-unit {font-size:12px; color:var(--ink-70);}
+.artifact-cebu-pitch #ds5 .rev-unit {margin-left:5px; font-size:12px; color:var(--ink-70);}
 .artifact-cebu-pitch #ds5 .ctxchip {display:inline-flex;align-items:center;position:relative;height:34px;padding:0 13px 0 34px;font-size:12.5px;font-weight:600;}
 .artifact-cebu-pitch #ds5 .ctxicon {position:absolute;left:9px;top:6px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;}
 .artifact-cebu-pitch #ds5 .ctxicon .material-icons {font-size:17px;color:#000;}
@@ -374,6 +374,8 @@
     display: flex; align-items: center; justify-content: center;}
 .artifact-cebu-pitch #ds8 .nb-table th {font-size: 12.5px; padding: 11px 13px;}
 .artifact-cebu-pitch #ds8 .nb-table td {font-size: 12.8px; padding: 19px 13px;}
+.artifact-cebu-pitch #ds8 .nb-table tbody tr:last-child td:first-child {border-bottom-left-radius: 12px;}
+.artifact-cebu-pitch #ds8 .nb-table tbody tr:last-child td:last-child {border-bottom-right-radius: 12px;}
 
 /* ===== slide 09 scoped styles ===== */
 .artifact-cebu-pitch #ds9 {background: var(--bg);}
