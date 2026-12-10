@@ -176,6 +176,9 @@
     font-size:13px;font-weight:600;line-height:1.45;
   }
   .artifact-bmc .mini .mk{margin-top:3.5px}
+  .artifact-bmc .blk--revenue .blk-grid{grid-template-columns:1fr;grid-template-rows:1fr;align-content:stretch}
+  .artifact-bmc .blk--revenue .mini{align-items:center;justify-content:center;text-align:center;font-size:17px}
+  .artifact-bmc .blk--revenue .mini .mk{margin-top:0}
   .artifact-bmc .blk--cost ul, .artifact-bmc .blk--revenue ul{display:none}
 
   .artifact-bmc .canvas-cap{
